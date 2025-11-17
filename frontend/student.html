@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Attendance</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <h1 class="heading">Student Attendance Management System</h1>
+    <h1 id="school">SANTHIRAM  COLLEGE OF ENGINEERING</h1>
+    
+    <div class="menu">
+        <div class="green">
+            <ul>
+                <li onclick="login('student')">Student</li>
+                <li onclick="login('teacher')">Teacher</li>
+                <li onclick="login('admin')">Admin</li>
+                <li onclick="logout()">Logout</li>
+            </ul>
+        </div>
+        <div class="red">
+            <span id="user-status">Not Logged In</span>
+        </div>
+    </div>
+    
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search students..." onkeyup="searchStudents()">
+        <i class="fas fa-search"></i>
+    </div>
+    
+    <div class="main-content">
+        <div class="studentData">
+            <form id="form1">
+                <input type="text" id="name" placeholder="Name" required>
+                <input type="text" id="number" placeholder="Phone Number" required>
+                <input type="text" id="city" placeholder="City" required>
+                <input type="text" id="rollNo" placeholder="Roll No" required>
+                <input type="text" id="Section" placeholder="Section" required>
+                <input type="text" id="Branch" placeholder="Branch" required>
+                <input type="submit" value="Add Student">
+            </form>
+        </div>
+        
+        <button id="submit-attendance-btn">
+            Submit Attendance
+        </button>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>City</th>
+                        <th>Roll No</th>
+                        <th>Section</th>
+                        <th>Branch</th>
+                        <th>Date</th>
+                        <th>Attendance</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody">
+                    <!-- Student data will be populated here -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div id="admin-attendance" class="hidden">
+            <h2 style="text-align: center; margin: 20px 0;">Attendance Records (Admin View)</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Record ID</th>
+                            <th>Student Name</th>
+                            <th>Roll No</th>
+                            <th>Section</th>
+                            <th>Branch</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Recorded By</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendance-tbody">
+                        <!-- Attendance records will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="student-attendance" class="hidden">
+            <h2 style="text-align: center; margin: 20px 0;">My Attendance Records</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Recorded By</th>
+                            <th>Recorded At</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-attendance-tbody">
+                        <!-- Student attendance records will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/student.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Student Attendance System - Admin Panel</h1>
+            <div class="user-info">
+                <span id="user-status">Admin Panel</span>
+                <button onclick="window.location.href='index.html'">Back to Main</button>
+                <button onclick="logout()" class="logout-btn">Logout</button>
+            </div>
+        </header>
+        
+        <div style="padding: 20px;">
+            <h2>System Statistics</h2>
+            <div id="stats">
+                <p>Loading statistics...</p>
+            </div>
+            
+            <h2>All Attendance Records</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Record ID</th>
+                            <th>Student Name</th>
+                            <th>Roll No</th>
+                            <th>Subject</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Recorded By</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendance-tbody">
+                        <!-- Records will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+        
+        // Load statistics and attendance records
+        function loadAdminData() {
+            fetch('http://localhost:1000/api/v1/stats')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('stats').innerHTML = `
+                        <p><strong>Total Students:</strong> ${data.totalStudents || 0}</p>
+                        <p><strong>Total Attendance Records:</strong> ${data.totalAttendanceRecords || 0}</p>
+                        <p><strong>Today's Records:</strong> ${data.todayRecords || 0}</p>
+                        <p><strong>Total Subjects:</strong> ${data.totalSubjects || 0}</p>
+                    `;
+                })
+                .catch(error => {
+                    console.error('Error loading stats:', error);
+                    document.getElementById('stats').innerHTML = '<p>Error loading statistics</p>';
+                });
+                
+            fetch('http://localhost:1000/api/v1/attendance')
+                .then(response => {
+                    if (!response.ok) throw new Error('Failed to fetch attendance');
+                    return response.json();
+                })
+                .then(data => {
+                    let tbody = document.getElementById('attendance-tbody');
+                    tbody.innerHTML = '';
+                    
+                    if (data.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="7" style="text-align: center;">No attendance records found</td></tr>';
+                        return;
+                    }
+                    
+                    data.forEach(record => {
+                        let row = `<tr>
+                            <td>${record.id}</td>
+                            <td>${record.student_name || 'N/A'}</td>
+                            <td>${record.roll_no || 'N/A'}</td>
+                            <td>${record.subject_name || 'N/A'} (${record.subject_code || 'N/A'})</td>
+                            <td>${new Date(record.marked_at || record.date).toLocaleDateString()}</td>
+                            <td class="${record.status ? record.status.toLowerCase() : ''}">${record.status || 'N/A'}</td>
+                            <td>${record.marked_by_name || record.recorded_by || 'N/A'}</td>
+                        </tr>`;
+                        tbody.innerHTML += row;
+                    });
+                })
+                .catch(error => {
+                    console.error('Error loading attendance:', error);
+                    document.getElementById('attendance-tbody').innerHTML = '<tr><td colspan="7" style="text-align: center;">Error loading attendance records</td></tr>';
+                });
+        }
+        
+        // Load data when page loads
+        document.addEventListener('DOMContentLoaded', loadAdminData);
+    </script>
+</body>
+</html>
